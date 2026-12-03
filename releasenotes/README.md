@@ -25,17 +25,31 @@ Additional documentation:
 * [Salesforce CLI Plugin Developer Guide](https://github.com/salesforcecli/cli/wiki/Quick-Introduction-to-Developing-sf-Plugins)
 * [Salesforce CLI Setup Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
 
-## 2.159.7 (November 11, 2026) [stable-rc]
+## 2.161.15 (December 2, 2026) [stable-rc]
 
 These changes are in the Salesforce CLI release candidate. We plan to include these changes in next week's official release. This list isn't final and is subject to change.
 
 ------------
 
-* FIX: Deploying a project now includes components in package directories reached through symbolic links. (GitHub Issue [#3653](https://github.com/forcedotcom/cli/issues/3653), source-tracking PR [897](https://github.com/forcedotcom/source-tracking/pull/897), plugin-deploy-retrieve PR [1697](https://github.com/salesforcecli/plugin-deploy-retrieve/pull/1697))
+* FIX: `api request rest` now sends non-GET requests without a body when `--body` and `--file` are omitted. Use `--body ""` to explicitly send an empty body. Many thanks to [Stijn Hoste](https://github.com/stijnhoste) for contributing this fix. We love it! (GitHub Issue [#3693](https://github.com/forcedotcom/cli/issues/3693), plugin-api PR [270](https://github.com/salesforcecli/plugin-api/pull/270))
 
-## 2.158.7 (November 4, 2026) [stable]
+* FIX: Salesforce DX projects now support these [metadata types](https://github.com/forcedotcom/source-deploy-retrieve/blob/main/src/registry/metadataRegistry.json):
+
+    * `ComputeApp`
+    * `DocProcDefinition`
+    * `ExperienceContainer`
+
+## 2.160.6 (December 2, 2026) [stable]
 
 > These changes are in the latest stable Salesforce CLI release.
+
+* FIX: Various under-the-hood bug fixes.
+
+## 2.159.7 (November 11, 2026)
+
+* FIX: Deploying a project now includes components in package directories reached through symbolic links. (GitHub Issue [#3653](https://github.com/forcedotcom/cli/issues/3653), source-tracking PR [897](https://github.com/forcedotcom/source-tracking/pull/897), plugin-deploy-retrieve PR [1697](https://github.com/salesforcecli/plugin-deploy-retrieve/pull/1697))
+
+## 2.158.7 (November 4, 2026)
 
 * CHANGE: The deprecated `force user password generate`, `force user permset assign`, and `force user permsetlicense assign` commands now warn that they'll be removed on March 1, 2027. Use their `org` replacements. For example:
 
