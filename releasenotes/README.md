@@ -25,11 +25,53 @@ Additional documentation:
 * [Salesforce CLI Plugin Developer Guide](https://github.com/salesforcecli/cli/wiki/Quick-Introduction-to-Developing-sf-Plugins)
 * [Salesforce CLI Setup Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
 
-## 2.161.16 (December 2, 2026) [stable-rc]
+## 2.162.6 (December 9, 2026) [stable-rc]
 
 These changes are in the Salesforce CLI release candidate. We plan to include these changes in next week's official release. This list isn't final and is subject to change.
 
 ------------
+
+* CHANGE: `org generate password` and the deprecated `force user password generate` now warn that displaying plaintext passwords will require confirmation starting April 30, 2027. No confirmation is required yet. Prepare scripts by adding `--no-prompt`, which suppresses the warning and will skip the future confirmation. JSON output also suppresses the warning. For example:
+
+    ```bash
+    sf org generate password --target-org my-scratch-org --no-prompt
+    ```
+
+    (plugin-user PR [1585](https://github.com/salesforcecli/plugin-user/pull/1585))
+
+* FIX: Converting large profiles to metadata format is now faster because profile entries are merged more efficiently. Many thanks to [Matthew Lamb](https://github.com/sfdcmatt) for contributing this fix. We love it! (GitHub Issue [#3681](https://github.com/forcedotcom/cli/issues/3681), source-deploy-retrieve PR [1867](https://github.com/forcedotcom/source-deploy-retrieve/pull/1867))
+
+* FIX: Duration flags now enforce minimum and maximum bounds of zero. For example, commands with a minimum wait of zero now reject negative `--wait` values. (GitHub Issue [#3689](https://github.com/forcedotcom/cli/issues/3689), sf-plugins-core PR [755](https://github.com/salesforcecli/sf-plugins-core/pull/755))
+
+* FIX: Installing Salesforce CLI with npm no longer applies stale dependency overrides that cause subsequent `npm ci` runs to fail. (GitHub Issue [#3692](https://github.com/forcedotcom/cli/issues/3692), cli PR [3057](https://github.com/salesforcecli/cli/pull/3057), plugin-telemetry PR [943](https://github.com/salesforcecli/plugin-telemetry/pull/943))
+
+* FIX: `org list` now checks org connections and Dev Hub status in parallel, reducing the time needed to list orgs. Many thanks to [Luke Cotter](https://github.com/lukecotter) for contributing this improvement. We love it! (plugin-org PR [1849](https://github.com/salesforcecli/plugin-org/pull/1849))
+
+* FIX: Salesforce DX projects now support these [metadata types](https://github.com/forcedotcom/source-deploy-retrieve/blob/main/src/registry/metadataRegistry.json):
+
+    * `ActivationTarget`
+    * `AppContainer`
+    * `CalculatedInsight`
+    * `CustomObject.PilotAIGeneratedDescriptionEnrichment`
+    * `DataAction`
+    * `DataActionTarget`
+    * `DataConnection`
+    * `DataGraph`
+    * `DataLakeObject`
+    * `DataModelObject`
+    * `DataModelObjectMapping`
+    * `DataModelObjectRelationship`
+    * `DataStream`
+    * `DataTransform`
+    * `DataspaceMember`
+    * `IdentityResolution`
+    * `MarketSegment`
+    * `MarketSegmentActivation`
+    * `SecondaryIndex`
+
+## 2.161.16 (December 9, 2026) [stable]
+
+> These changes are in the latest stable Salesforce CLI release.
 
 * FIX: `api request rest` now sends non-GET requests without a body when `--body` and `--file` are omitted. Use `--body ""` to explicitly send an empty body. Many thanks to [Stijn Hoste](https://github.com/stijnhoste) for contributing this fix. We love it! (GitHub Issue [#3693](https://github.com/forcedotcom/cli/issues/3693), plugin-api PR [270](https://github.com/salesforcecli/plugin-api/pull/270))
 
@@ -39,9 +81,7 @@ These changes are in the Salesforce CLI release candidate. We plan to include th
     * `DocProcDefinition`
     * `ExperienceContainer`
 
-## 2.160.6 (December 2, 2026) [stable]
-
-> These changes are in the latest stable Salesforce CLI release.
+## 2.160.6 (December 2, 2026)
 
 * FIX: Various under-the-hood bug fixes.
 
