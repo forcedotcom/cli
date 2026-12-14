@@ -25,11 +25,13 @@ Additional documentation:
 * [Salesforce CLI Plugin Developer Guide](https://github.com/salesforcecli/cli/wiki/Quick-Introduction-to-Developing-sf-Plugins)
 * [Salesforce CLI Setup Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
 
-## 2.162.6 (December 9, 2026) [stable-rc]
+## 2.162.7 (December 9, 2026) [stable-rc]
 
 These changes are in the Salesforce CLI release candidate. We plan to include these changes in next week's official release. This list isn't final and is subject to change.
 
 ------------
+
+* CHANGE: The minimum Node.js version for installing Salesforce CLI with `npm` is now `^22.20.0 || >=24.5.0`. These Node.js versions include OpenSSL 3.5, which supports the post-quantum hybrid ML-KEM key exchange (`X25519MLKEM768`) over TLS 1.3. If you install with an older Node.js version, `npm` displays an `EBADENGINE` warning. The installers, TAR files, and Docker images already bundle a supported Node.js version. (cli PR [3078](https://github.com/salesforcecli/cli/pull/3078))
 
 * CHANGE: `org generate password` and the deprecated `force user password generate` now warn that displaying plaintext passwords will require confirmation starting April 30, 2027. No confirmation is required yet. Prepare scripts by adding `--no-prompt`, which suppresses the warning and will skip the future confirmation. JSON output also suppresses the warning. For example:
 
