@@ -1,10 +1,10 @@
 {
   "productTag": "a1aB00000004Bx8IAE",
   "productTagLabels": { "area:afdx": "a1aEE000001vDZRYA2" },
-  "defaultBuild": "offcore.tooling.66",
+  "defaultBuild": "offcore.tooling.68",
   "issueTypeLabels": {
     "feature": "USER STORY",
-    "regression": "BUG P1",
+    "regression": "BUG P2",
     "bug": "BUG P3"
   },
   "hideWorkItemUrl": "true",
